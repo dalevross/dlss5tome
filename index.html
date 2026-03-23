@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>DLSS5 → DALE ROSS CHILD #5</title>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <style>
+      body {
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      svg {
+        width: 1200px;
+        height: 220px;
+      }
+
+      text {
+        font-family: "Cinzel", serif;
+        font-size: 80px;
+        fill: white;
+        letter-spacing: 4px;
+        filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4));
+      }
+      .spawn {
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <svg id="scene">
+      <!-- Anchors: DLSS5 -->
+      <text id="D" x="120" y="130">D</text>
+      <text id="L" x="200" y="130">L</text>
+      <text id="S1" x="280" y="130">S</text>
+      <text id="S2" x="360" y="130">S</text>
+      <text id="N5" x="440" y="130">5</text>
+    </svg>
+
+    <script>
+      const svg = document.getElementById("scene");
+
+      // Final positions for "DALE ROSS CHILD #5"
+      const layout = [
+        { id: "D", x: 50 }, // D
+        { char: "A", from: "L", x: 110 },
+        { char: "L", from: "L", x: 170 },
+        { char: "E", from: "L", x: 230 },
+
+        { space: true, x: 300 },
+
+        { char: "R", from: "S1", x: 320 },
+        { char: "O", from: "S1", x: 380 },
+        { char: "S", from: "S1", x: 440 },
+        { char: "S", from: "S2", x: 500 },
+
+        { space: true, x: 570 },
+
+        { char: "C", from: "S2", x: 600 },
+        { char: "H", from: "S2", x: 660 },
+        { char: "I", from: "S2", x: 720 },
+        { char: "L", from: "S2", x: 755 },
+        { char: "D", from: "D", x: 800 },
+
+        { space: true, x: 860 },
+
+        { char: "#", from: "N5", x: 870 },
+      ];
+
+      // Animate anchors into final positions
+      function moveAnchors() {
+        anime({
+          targets: "#D",
+          x: layout[0].x,
+          duration: 1800,
+          easing: "easeInOutExpo",
+        });
+        anime({
+          targets: "#L",
+          x: layout[2].x,
+          duration: 1800,
+          easing: "easeInOutExpo",
+        });
+        anime({
+          targets: "#S1",
+          x: layout[7].x,
+          duration: 1800,
+          easing: "easeInOutExpo",
+        });
+        anime({
+          targets: "#S2",
+          x: layout[8].x,
+          duration: 1800,
+          easing: "easeInOutExpo",
+        });
+        anime({
+          targets: "#N5",
+          x: 920,
+          duration: 1800,
+          easing: "easeInOutExpo",
+        });
+      }
+
+      // Spawn letters from anchors
+      function spawnLetters() {
+        layout.forEach((item, i) => {
+          if (!item.id && !item.space) {
+            // Do not spawn a new '5' at the end; let the anchor '5' move
+            if (item.char === "#" && item.from === "N5") {
+              const anchor = document.getElementById(item.from);
+              const t = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "text",
+              );
+              t.textContent = item.char;
+              t.setAttribute("x", anchor.getAttribute("x"));
+              t.setAttribute("y", 130);
+              t.classList.add("spawn");
+              svg.appendChild(t);
+
+              anime({
+                targets: t,
+                opacity: [0, 1],
+                x: item.x,
+                duration: 1600,
+                delay: 400 + i * 120,
+                easing: "easeOutExpo",
+              });
+            } else if (!(item.char === "5" && item.from === "N5")) {
+              const anchor = document.getElementById(item.from);
+              const t = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "text",
+              );
+              t.textContent = item.char;
+              t.setAttribute("x", anchor.getAttribute("x"));
+              t.setAttribute("y", 130);
+              t.classList.add("spawn");
+              svg.appendChild(t);
+
+              anime({
+                targets: t,
+                opacity: [0, 1],
+                x: item.x,
+                duration: 1600,
+                delay: 400 + i * 120,
+                easing: "easeOutExpo",
+              });
+            }
+          }
+        });
+      }
+
+      // Bounce animation after everything settles
+      function bounceLetters() {
+        const allLetters = svg.querySelectorAll("text");
+        allLetters.forEach((letter, i) => {
+          const bounceHeights = [50, 30, 70, 40, 60, 35, 55, 45, 65, 50, 40];
+          const bounceHeight = bounceHeights[i % bounceHeights.length];
+
+          anime({
+            targets: letter,
+            y: [130, 130 - bounceHeight, 130],
+            duration: 700 + i * 50,
+            delay: i * 100,
+            easing: "easeOutElastic(1, 0.6)",
+          });
+        });
+      }
+
+      // Cinematic sequence
+      setTimeout(moveAnchors, 800);
+      setTimeout(spawnLetters, 2400);
+      setTimeout(bounceLetters, 5000);
+    </script>
+  </body>
+</html>
